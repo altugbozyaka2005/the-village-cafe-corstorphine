@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:,">
+<title>The Village Cafe, Corstorphine</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Figtree:wght@400;500;600;700&display=swap">
+<style>
+/* Palette is taken from the café's own photos: the navy banquette and shopfront, the terracotta plates,
+   the pale oak counter and the cream of the scone domes. */
+:root{
+  --navy:#1f3b73; --navy-deep:#152849; --terra:#9c3a2c; --oak:#d6a768; --cream:#fbf5ea; --linen:#f1e6d1; --ink:#1c2233; --muted:#576079;
+  --display:"Fraunces",Georgia,serif; --body:"Figtree",system-ui,sans-serif; --gut:max(20px,calc((100vw - 1160px)/2));
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--cream);color:var(--ink);font:400 18px/1.6 var(--body)}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:var(--display);font-weight:700;line-height:1.08;margin:0;text-wrap:balance}
+h2{font-size:clamp(32px,4.4vw,52px);color:var(--navy)}
+:focus-visible{outline:3px solid var(--terra);outline-offset:3px}
+.concept{background:var(--navy-deep);color:#c3cde4;font-size:13px;padding:7px var(--gut)}
+.top{position:sticky;top:0;z-index:30;background:var(--navy);color:var(--cream);display:flex;align-items:center;gap:20px 32px;padding:14px var(--gut)}
+.brand{font:700 25px/1 var(--display);text-decoration:none;letter-spacing:.01em;flex:none}
+.brand small{display:block;font:600 12px var(--body);letter-spacing:.22em;text-transform:uppercase;color:var(--oak);margin-top:5px}
+.top nav{margin-left:auto;display:flex;gap:6px;font-weight:600;font-size:16px}
+.top nav a{text-decoration:none;padding:9px 12px;border-radius:6px;white-space:nowrap}
+.top nav a:hover{background:rgb(255 255 255/.1)}
+.top .open{flex:none;display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--oak);background:rgb(255 255 255/.08);padding:7px 13px;border-radius:99px;white-space:nowrap}
+.top .open i{width:8px;height:8px;border-radius:50%;background:#e08a72}
+.top .open.on i{background:#7fc47a}
+.menu-btn{display:none;margin-left:auto;align-items:center;gap:8px;background:none;border:2px solid rgb(251 245 234/.5);color:var(--cream);font:700 15px var(--body);padding:9px 14px;border-radius:6px;cursor:pointer;min-height:44px}
+.menu-btn span,.menu-btn span::before,.menu-btn span::after{display:block;width:18px;height:2px;background:currentColor;position:relative;transition:transform .2s}
+.menu-btn span::before,.menu-btn span::after{content:"";position:absolute;left:0}
+.menu-btn span::before{top:-6px}.menu-btn span::after{top:6px}
+.top.open-nav .menu-btn span{background:transparent}
+.top.open-nav .menu-btn span::before{transform:translateY(6px) rotate(45deg)}
+.top.open-nav .menu-btn span::after{transform:translateY(-6px) rotate(-45deg)}
+.status-m{display:none;background:var(--navy-deep);color:var(--oak);font-weight:600;font-size:14px;text-align:center;padding:7px var(--gut)}
+@media (max-width:1100px){.top .open{display:none}.status-m{display:block}}
+@media (max-width:480px){.brand{font-size:21px}.brand small{font-size:10.5px;letter-spacing:.16em}.menu-btn{padding:8px 12px}.top{gap:12px}}
+@media (max-width:860px){
+  .top{flex-wrap:wrap;row-gap:0;padding:12px var(--gut)}
+  .menu-btn{display:inline-flex}
+  .top nav{display:none;order:3;width:100%;margin:0;flex-direction:column;gap:2px;padding:6px 0 4px;border-top:1px solid rgb(251 245 234/.18)}
+  .top.open-nav nav{display:flex}
+  .top nav a{padding:13px 4px;font-size:18px;border-radius:0;border-bottom:1px solid rgb(251 245 234/.1)}
+  .top nav a:last-child{border-bottom:0}
+}
+.awning{height:14px;background:repeating-linear-gradient(90deg,var(--cream) 0 34px,var(--navy-deep) 34px 68px)}
+
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:30px 60px;padding:64px var(--gut) 80px;align-items:center}
+.eyebrow{font:700 13px var(--body);letter-spacing:.2em;text-transform:uppercase;color:var(--terra);margin:0 0 14px}
+.hero h1{font-size:clamp(42px,5.4vw,74px);color:var(--navy)}
+.hero p.lead{max-width:30em;margin:20px 0 26px;font-size:20px}
+.acts{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-block;background:var(--terra);color:#fff;font:700 17px/1 var(--body);padding:17px 24px;border-radius:6px;border:0;text-decoration:none;cursor:pointer}
+.btn.line{background:none;color:var(--navy);box-shadow:inset 0 0 0 2px currentColor}
+.btn:hover{filter:brightness(1.12)}
+.hero .pic{position:relative}
+.hero .pic img{width:100%;aspect-ratio:1080/880;object-fit:cover;border-radius:6px;box-shadow:14px 14px 0 var(--oak)}
+.rate{display:flex;align-items:center;gap:12px;margin-top:30px;color:var(--muted);font-size:16px}
+.rate b{font:700 34px var(--display);color:var(--navy)}
+.stars{color:var(--terra);letter-spacing:2px;font-size:20px}
+
+.strip{background:var(--navy);color:var(--cream);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;padding:26px var(--gut);text-align:center}
+.strip b{display:block;font:700 22px var(--display);color:var(--oak)}
+.strip span{font-size:15px}
+
+.bake{padding:96px var(--gut) 40px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:50px 70px;align-items:center}
+.bake .lead{color:var(--muted);margin:16px 0 22px;max-width:32em}
+.bake ul{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.bake li{padding-left:28px;position:relative}
+.bake li::before{content:"";position:absolute;left:0;top:.62em;width:14px;height:3px;background:var(--terra)}
+.bake .pair{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.bake .pair img{width:100%;height:100%;object-fit:cover;border-radius:6px;aspect-ratio:3/4}
+.bake .pair img:last-child{margin-top:38px}
+
+.menu{background:var(--linen);margin-top:56px;padding:84px var(--gut);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:50px 80px;align-items:center}
+.menu .plates{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.menu .plates img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:50% 50% 6px 6px/30% 30% 4px 4px}
+.menu h3{font-size:26px;color:var(--terra);margin:24px 0 4px}
+.menu p{margin:0}
+.fill{display:inline-block;border:2px dashed var(--terra);border-radius:6px;padding:1px 10px;color:var(--terra);font-weight:600;font-size:16px}
+
+.menu h3 .pr{font:700 18px var(--body);color:var(--navy);margin-left:8px}
+.fullmenu{padding:90px var(--gut)}
+.fm-head{display:flex;justify-content:space-between;align-items:end;gap:20px 60px;flex-wrap:wrap;margin-bottom:30px}
+.fm-head p{color:var(--muted);max-width:30em;margin:0}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px}
+.tabs button{font:700 16px var(--body);padding:12px 20px;border-radius:6px;border:0;background:#fff;color:var(--navy);box-shadow:inset 0 0 0 2px var(--navy);cursor:pointer;min-height:44px}
+.tabs button[aria-selected=true]{background:var(--navy);color:var(--cream)}
+.card-menu{background:#fff;border-top:5px solid var(--oak);border-radius:6px;padding:clamp(22px,4vw,44px);columns:2 320px;column-gap:64px}
+.sec{margin-bottom:28px}
+.sec h3{font-size:24px;color:var(--terra);margin-bottom:6px;break-after:avoid}
+.sec h3 em{font:700 16px var(--body);font-style:normal;color:var(--navy);margin-left:8px}
+.item{break-inside:avoid;padding:9px 0}
+.row{display:flex;align-items:baseline;gap:10px}
+.row b{font-weight:600}
+.row .dots{flex:1;border-bottom:2px dotted var(--linen);transform:translateY(-5px)}
+.row .p{font-weight:700;color:var(--navy);white-space:nowrap;font-variant-numeric:tabular-nums}
+.item small{display:block;color:var(--muted);font-size:15px;line-height:1.5;margin-top:2px}
+.v{font-size:11px;font-weight:700;color:#3d7a3a;border:1.5px solid currentColor;border-radius:4px;padding:0 4px;margin-left:6px}
+.note{column-span:all;color:var(--muted);font-size:15px;margin:6px 0 0}
+.allergy{color:var(--muted);font-size:14px;margin-top:18px}
+.room{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:16px;padding:90px var(--gut) 0}
+.room img{width:100%;height:100%;object-fit:cover;border-radius:6px;min-height:280px}
+.room .tall{grid-row:span 2}
+.room .wide{grid-column:span 2}
+.reviews{padding:90px var(--gut);background:#fff}
+.rhead{display:flex;justify-content:space-between;align-items:end;gap:20px 60px;flex-wrap:wrap;margin-bottom:40px}
+.rhead .eyebrow{margin-bottom:14px}
+.rhead .score{display:flex;align-items:center;gap:14px;color:var(--muted);font-size:16px}
+.rhead .score b{font:700 44px/1 var(--display);color:var(--navy)}
+.quotes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.quote{margin:0;background:var(--cream);border-top:5px solid var(--oak);border-radius:6px;padding:30px 28px;display:flex;flex-direction:column;gap:16px}
+.quote::before{content:"\201C";font:700 84px/.6 var(--display);color:var(--terra);height:28px}
+.quote blockquote{margin:0;font:500 21px/1.42 var(--display);color:var(--navy)}
+.quote figcaption{margin-top:auto;font-size:14px;font-weight:600;color:var(--muted)}
+.quote .stars{font-size:16px;display:block;margin-bottom:2px}
+.reviews .src{margin-top:28px}
+.visit{background:var(--navy);color:var(--cream);padding:90px var(--gut);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:50px 64px;align-items:stretch}
+.visit h2{color:var(--cream)}
+.visit address{font-style:normal;margin:18px 0 6px;font-size:20px}
+.visit a.tel{font:700 28px var(--display);color:var(--oak);text-decoration:none}
+table{border-collapse:collapse;width:100%;font-size:18px;margin-top:26px}
+th,td{text-align:left;padding:11px 0;border-bottom:1px solid rgb(251 245 234/.22);font-weight:500}
+td{text-align:right}
+tr.now th,tr.now td{color:var(--oak);font-weight:700}
+.dog{margin-top:22px;display:inline-block;background:var(--oak);color:var(--navy-deep);font-weight:700;border-radius:40px;padding:8px 18px;font-size:16px}
+.map{border-radius:6px;overflow:hidden;min-height:460px;background:var(--navy-deep);box-shadow:14px 14px 0 var(--oak)}
+.map iframe{width:100%;height:100%;min-height:460px;border:0;display:block}
+footer{background:var(--navy-deep);color:#aab6d2;font-size:14px;padding:40px var(--gut) 32px}
+footer .brand{color:var(--cream);display:inline-block;margin-bottom:16px}
+footer .row{display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between}
+footer .row a{color:var(--cream)}
+footer .credits{margin-top:24px;padding-top:18px;border-top:1px solid rgb(255 255 255/.12);font-size:12.5px;line-height:1.7}
+footer .credits a{color:#d3dbec}
+
+@media (max-width:860px){
+  .hero,.bake,.menu,.visit{grid-template-columns:1fr}
+  .strip{grid-template-columns:1fr 1fr}
+  .room{grid-template-columns:1fr 1fr}.room .tall{grid-row:auto}
+  .quotes{grid-template-columns:1fr}
+  .map,.map iframe{min-height:340px}
+  .hero{padding-top:40px}.bake .pair img:last-child{margin-top:0}
+}
+@media (max-width:520px){.room{grid-template-columns:1fr}.room .wide{grid-column:auto}body{font-size:17px}}
+</style>
+</head>
+<body>
+<div class="concept">Concept redesign by an independent web developer, not the café’s own site. Photos are from the café’s Google Maps listing; hours, rating and reviews are as listed there.</div>
+<header class="top" id="top">
+  <a class="brand" href="#">The Village Cafe<small>Corstorphine · Edinburgh</small></a>
+  <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mainnav"><span></span>Menu</button>
+  <nav id="mainnav" aria-label="Main"><a href="#bakes">Bakes</a><a href="#menu">Breakfast &amp; lunch</a><a href="#fullmenu">Menu</a><a href="#room">The café</a><a href="#reviews">Reviews</a><a href="#visit">Visit</a></nav>
+  <span class="open" id="open"><i></i><span>Mon–Sat 8am–5pm</span></span>
+</header>
+<div class="status-m" id="openM"></div>
+<div class="awning" aria-hidden="true"></div>
+
+<section class="hero">
+  <div>
+    <p class="eyebrow">Home baking · Breakfast · Lunch</p>
+    <h1>Scones still warm, on St John’s Road.</h1>
+    <p class="lead">A small, friendly café in the heart of Corstorphine. Fresh coffee, a proper Scottish breakfast and a counter of cakes baked in house. Dogs welcome.</p>
+    <div class="acts"><a class="btn" href="#visit">Find us</a><a class="btn line" href="#bakes">See today’s bakes</a></div>
+    <div class="rate"><b>4.7</b><span><span class="stars" aria-hidden="true">★★★★★</span><br>from 408 Google reviews</span></div>
+  </div>
+  <div class="pic"><img src="assets/village-cafe/p3.jpg" alt="The Village Cafe shopfront on St John’s Road, with cakes under glass domes in the window"></div>
+</section>
+
+<div class="strip">
+  <div><b>Open daily</b><span>8am weekdays and Saturday, 9am Sunday</span></div>
+  <div><b>Baked in house</b><span>Scones, cakes, cannoli</span></div>
+  <div><b>Dog friendly</b><span>Four-legged guests welcome</span></div>
+  <div><b>0131 629 6464</b><span>Call us on the day</span></div>
+</div>
+
+<section class="bake" id="bakes">
+  <div>
+    <p class="eyebrow">The counter</p>
+    <h2>Cake under glass, all day.</h2>
+    <p class="lead">Regulars tell us the same thing: come for the scones, stay for the cake. The counter changes through the week, so ask what has just come out.</p>
+    <ul>
+      <li>Fresh-baked scones in different flavours</li>
+      <li>Layer cakes and traybakes, by the slice</li>
+      <li>Cannoli, a firm favourite with regulars</li>
+      <li>Coffee made fresh, to have in or take away</li>
+    </ul>
+  </div>
+  <div class="pair">
+    <img src="assets/village-cafe/p2.jpg" alt="Scones and loaf cake under glass domes on the oak counter">
+    <img src="assets/village-cafe/p4.jpg" alt="A slice of carrot cake beside a large cup of cappuccino">
+  </div>
+</section>
+
+<section class="menu" id="menu">
+  <div class="plates">
+    <img src="assets/village-cafe/p6.jpg" alt="Full Scottish breakfast with black pudding, bacon, sausage, egg and beans">
+    <img src="assets/village-cafe/p10.jpg" alt="Burger with chips, salad and coleslaw on a terracotta plate">
+  </div>
+  <div>
+    <p class="eyebrow">Breakfast &amp; lunch</p>
+    <h2>Proper plates, made to order.</h2>
+    <h3>The Village breakfast <span class="pr">£9.75</span></h3>
+    <p>Bacon, eggs, link sausages, beans and toast. Or go Full Scottish (£12.50) with black pudding, haggis and potato scone. Reviewers call it delicious, and it sets you up for a day of sightseeing.</p>
+    <h3>Rolls and toasties <span class="pr">from £4.25</span></h3>
+    <p>Hot morning rolls first thing, then toasties, wraps and soup of the day until closing.</p>
+    <h3>Angus cheeseburger <span class="pr">£12.50</span></h3>
+    <p>100% Aberdeen Angus beef, served with chips and salad.</p>
+    <p style="margin-top:22px"><a class="btn line" href="#fullmenu">See the full menu</a></p>
+  </div>
+</section>
+
+<section class="fullmenu" id="fullmenu">
+  <div class="fm-head">
+    <div><p class="eyebrow">The menu</p><h2>Everything we serve</h2></div>
+    <p>Sit in or take away. Breakfast is served all day, and the cake counter changes daily.</p>
+  </div>
+  <div class="tabs" role="tablist" aria-label="Menu sections" id="tabs"></div>
+  <div class="card-menu" id="sheet" role="tabpanel"></div>
+  <p class="allergy">Please tell us about any allergies or intolerances: our food is prepared where traces of all 14 allergens may be present. Prices from our in-café menu and may change.</p>
+</section>
+
+<section class="room" id="room">
+  <img class="tall" src="assets/village-cafe/p8.jpg" alt="Inside the café: navy banquette, brick wall and framed Edinburgh prints">
+  <img src="assets/village-cafe/p1.jpg" alt="The cake counter with whole cakes and traybakes">
+  <img src="assets/village-cafe/p5.jpg" alt="Domed cakes on shelves in the café window, looking out onto the street">
+  <img class="wide" src="assets/village-cafe/p9.jpg" alt="Shelves of baked goods under glass domes">
+</section>
+
+<section class="reviews" id="reviews">
+  <div class="rhead">
+    <div><p class="eyebrow">What people say</p><h2>Loved on St John’s Road</h2></div>
+    <div class="score"><b>4.7</b><span><span class="stars" aria-label="4.7 out of 5 stars">★★★★★</span><br>from 408 Google reviews</span></div>
+  </div>
+  <div class="quotes">
+    <figure class="quote"><blockquote>The best fresh baked scones. I come every week whenever I am in Corstorphine.</blockquote><figcaption><span class="stars" aria-label="5 stars">★★★★★</span>Google review</figcaption></figure>
+    <figure class="quote"><blockquote>Dog friendly, one of my favourite places to go. Home made and outstanding quality, tasty food.</blockquote><figcaption><span class="stars" aria-label="5 stars">★★★★★</span>Google review</figcaption></figure>
+    <figure class="quote"><blockquote>Scottish breakfast is delicious. Coffee is great too.</blockquote><figcaption><span class="stars" aria-label="5 stars">★★★★★</span>Google review</figcaption></figure>
+  </div>
+  <p class="src"><a class="btn line" href="https://maps.google.com/?cid=15125786769321531942" target="_blank" rel="noopener">Read all reviews on Google</a></p>
+</section>
+
+<section class="visit" id="visit">
+  <div>
+    <p class="eyebrow" style="color:var(--oak)">Visit</p>
+    <h2>Come in for a coffee.</h2>
+    <address>235 St John’s Road<br>Corstorphine, Edinburgh EH12 7XA</address>
+    <a class="tel" href="tel:+441316296464">0131 629 6464</a>
+    <table><tbody id="hours"></tbody></table>
+    <p><span class="dog">Dogs welcome</span></p>
+    <p style="margin-top:22px"><a class="btn" href="https://maps.google.com/?cid=15125786769321531942" target="_blank" rel="noopener">Directions on Google Maps</a></p>
+  </div>
+  <div class="map"><iframe title="Map showing The Village Cafe at 235 St John’s Road, Corstorphine" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=The%20Village%20Cafe%2C%20235%20St%20John%27s%20Rd%2C%20Edinburgh%20EH12%207XA&amp;z=16&amp;output=embed"></iframe></div>
+</section>
+
+<footer>
+  <a class="brand" href="#">The Village Cafe<small>Corstorphine · Edinburgh</small></a>
+  <div class="row">
+    <span>235 St John’s Road, Edinburgh EH12 7XA · <a href="tel:+441316296464">0131 629 6464</a></span>
+    <span>Mon–Sat 8am–5pm · Sun 9am–4pm</span>
+  </div>
+  <p class="credits">Concept only. Nothing on this page was sent or published by the café. Hours and contact details are from its Google Maps listing and should be confirmed with the owner. Photos from the café’s Google Maps listing, by The Village Cafe Corstorphine, <a href="https://maps.google.com/maps/contrib/100123908854952297726" rel="noopener">Mel</a>, <a href="https://maps.google.com/maps/contrib/113182222618751928677" rel="noopener">Jim Thomson</a>, <a href="https://maps.google.com/maps/contrib/105409422967998873611" rel="noopener">Aran “Sumanii”</a>, <a href="https://maps.google.com/maps/contrib/100656041348675307697" rel="noopener">Tito Trip</a>, <a href="https://maps.google.com/maps/contrib/116002283107825878025" rel="noopener">Susan Wambui</a> and <a href="https://maps.google.com/maps/contrib/103242087844700083710" rel="noopener">Noelle Legrain</a>. Review excerpts from Google. Photos and reviews belong to their owners.</p>
+</footer>
+
+<script>
+const H=[['Sunday',[9,16]],['Monday',[8,17]],['Tuesday',[8,17]],['Wednesday',[8,17]],['Thursday',[8,17]],['Friday',[8,17]],['Saturday',[8,17]]];
+const f=h=>h>12?(h-12)+'pm':h+'am';
+const p=Object.fromEntries(new Intl.DateTimeFormat('en-GB',{weekday:'long',hour:'numeric',minute:'numeric',hour12:false,timeZone:'Europe/London'}).formatToParts(new Date()).map(x=>[x.type,x.value]));
+const i=H.findIndex(h=>h[0]===p.weekday),now=+p.hour+ +p.minute/60,t=H[i][1];
+const isOpen=now>=t[0]&&now<t[1];let s;if(isOpen)s='Open now · until '+f(t[1]);else if(now<t[0])s='Closed · opens '+f(t[0])+' today';else{const n=H[(i+1)%7];s='Closed · opens '+f(n[1][0])+' tomorrow'}
+const ob=document.getElementById('open');ob.querySelector('span').textContent=s;ob.classList.toggle('on',isOpen);document.getElementById('openM').textContent=s;
+const hdr=document.getElementById('top'),mb=document.getElementById('menuBtn');
+mb.addEventListener('click',()=>{const o=hdr.classList.toggle('open-nav');mb.setAttribute('aria-expanded',o)});
+document.getElementById('mainnav').addEventListener('click',e=>{if(e.target.closest('a')){hdr.classList.remove('open-nav');mb.setAttribute('aria-expanded','false')}});
+const order=[1,2,3,4,5,6,0];
+document.getElementById('hours').innerHTML=order.map(k=>`<tr class="${k===i?'now':''}"><th scope="row">${H[k][0]}</th><td>${f(H[k][1][0])} to ${f(H[k][1][1])}</td></tr>`).join('');
+
+{
+const MENU={
+ "Breakfast":[
+  ["Hot morning rolls",null,[["Any single hot roll","£4.25","Bacon, egg, link or slice sausage, black pudding, haggis or potato scone. Extra fillings £2.00 each."]]],
+  ["Breakfasts",null,[
+   ["The Village Breakfast","£9.75","2 slices of bacon, 2 eggs, 2 link sausages and baked beans, with toast."],
+   ["Full Scottish Breakfast","£12.50","2 slices of bacon, 2 eggs, 2 link sausages, black pudding, haggis, potato scones, baked beans and mushrooms, with toast."],
+   ["Vegetarian Breakfast","£12.50","Vegetarian haggis, mushrooms, 2 eggs, tomato, 2 veggie sausages, potato scone and baked beans, with toast.",1],
+   ["Scrambled eggs on toast","£8.50","3 eggs with buttered toast. Add bacon or sausage £2.00."],
+   ["Omelette","£6.50","Any two fillings: cheese, ham, tomato, onion, Turkish sausage, bacon or sausage."]]]],
+ "Lunch":[
+  ["Wraps","£7.95",[["Mexican chicken","","With salsa and cheddar."],["Chicken, bacon & pesto","","With sundried tomato and mozzarella."],["Falafel & hummus","","With salsa, mixed leaves and cheddar.",1]]],
+  ["Goujon wraps","£7.95",[["Crunchy chicken goujons","","With cos lettuce and cheddar, plus creamy Caesar, mild peri peri, sweet chilli & mayo or barbecue sauce."]]],
+  ["Burgers",null,[
+   ["Angus cheeseburger","£12.50","100% Aberdeen Angus beef, lettuce, tomato, burger sauce and mozzarella or cheddar, with chips and salad. Add bacon £1.75."],
+   ["Chicken burger","£12.50","Fried chicken breast, lettuce, tomato and mayo in a sesame bun, with chips and salad."],
+   ["Veggie burger","£12.50","Grilled falafel and halloumi in a sesame bun with hummus, lettuce and tomato, with chips and salad.",1]]],
+  ["Toasties & soup",null,[["Toastie, any two fillings","£7.50","Cheese, ham, tomato, onion or Turkish sausage."],["Soup of the day","£4.75","With bread and butter."]]],
+  ["Kids meal","£5.25",[["Pick one","","2 chicken goujons & chips, sausage with chips & beans, or egg, bacon & chips. With a carton of juice."]]],
+  ["note","Add fries and salad to wraps, toasties and omelettes for £3.75."]],
+ "Coffee & drinks":[
+  ["Coffee & tea",null,[["Americano","£3.50"],["Espresso","£3.25"],["Flat white","£3.75"],["Latte","£3.75"],["Cappuccino","£3.75"],["Mocha","£3.95"],["Chai latte","£3.95"],["Hot chocolate","£3.75"],["Breakfast tea","£2.75"],["Herbal tea","£3.25"]]],
+  ["Make it yours",null,[["Syrup","75p","Vanilla, caramel, hazelnut, gingerbread or mint."],["Oat, soya or coconut milk","75p"]]],
+  ["Shakes & iced",null,[["Milkshake","£4.95","Chocolate, vanilla, strawberry, Oreo or Biscoff."],["Iced coffee","£3.95"]]],
+  ["Cold drinks",null,[["Coke, Diet Coke, Irn-Bru, Diet Irn-Bru","£2.50"],["San Pellegrino","£2.50"],["Orange juice","£2.50"],["Bottled water","£2.00"],["Juice carton","£2.00"]]]],
+ "Scones & cakes":[
+  ["Fresh scones","£4.00",[["Baked every day","","Served with butter and jam. Add clotted cream £1.00."]]],
+  ["Cakes & bakes",null,[["Home-made cake","£4.95","Ask what's on the counter today."],["Brownie or tray bake","£4.50"]]],
+  ["Afternoon tea",null,[["Afternoon tea box","Ask us","Scones, sandwiches, wraps and sweet treats. Call ahead to pre-order."]]]]
+};
+const esc=x=>String(x).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const tabs=document.getElementById('tabs'),sheet=document.getElementById('sheet'),names=Object.keys(MENU);
+const render=n=>{for(const b of tabs.children)b.setAttribute('aria-selected',b.dataset.n===n);
+ sheet.innerHTML=MENU[n].map(sec=>{if(sec[0]==='note')return '<p class="note">'+esc(sec[1])+'</p>';const [t,pr,items]=sec;
+  return '<div class="sec"><h3>'+esc(t)+(pr?'<em>'+esc(pr)+'</em>':'')+'</h3>'+items.map(([a,b,d,v])=>'<div class="item"><div class="row"><b>'+esc(a)+(v?'<span class="v" title="Vegetarian">V</span>':'')+'</b>'+(b?'<span class="dots"></span><span class="p">'+esc(b)+'</span>':'')+'</div>'+(d?'<small>'+esc(d)+'</small>':'')+'</div>').join('')+'</div>'}).join('')};
+tabs.innerHTML=names.map(n=>'<button role="tab" data-n="'+esc(n)+'">'+esc(n)+'</button>').join('');
+tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(b)render(b.dataset.n)});
+render(names[0]);
+}
+</script>
+</body>
+</html>
